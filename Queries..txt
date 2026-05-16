@@ -1,0 +1,100 @@
+
+CREATE DATABASE cybersec_logs; 
+USE cybersec_logs; 
+ 
+
+CREATE TABLE users ( 
+    user_id INT PRIMARY KEY AUTO_INCREMENT, 
+    username VARCHAR(50) NOT NULL UNIQUE, 
+    email VARCHAR(100) NOT NULL UNIQUE, 
+    department VARCHAR(50) NOT NULL, 
+    country VARCHAR(50) NOT NULL, 
+    account_status VARCHAR(20) DEFAULT 'active', 
+    created_at DATE NOT NULL 
+); 
+ 
+ 
+CREATE TABLE login_logs ( 
+    log_id INT PRIMARY KEY AUTO_INCREMENT, 
+    user_id INT NOT NULL, 
+    ip_address VARCHAR(50) NOT NULL, 
+    login_status VARCHAR(20) NOT NULL, 
+    device_type VARCHAR(50), 
+    login_time DATETIME NOT NULL, 
+    country VARCHAR(50), 
+    FOREIGN KEY (user_id) REFERENCES users(user_id) 
+); 
+
+
+CREATE TABLE security_alerts ( 
+alert_id INT PRIMARY KEY AUTO_INCREMENT, 
+user_id INT, 
+alert_type VARCHAR(100) NOT NULL, 
+severity VARCHAR(20) NOT NULL, 
+alert_time DATETIME NOT NULL, 
+resolved_status VARCHAR(20) DEFAULT 'pending', 
+FOREIGN KEY (user_id) REFERENCES users(user_id) 
+); 
+
+
+INSERT INTO users (username, email, department, country, account_status, created_at) 
+VALUES 
+('john_admin','john_admin@gmail.com','SOC','Nigeria','active','2025-01-12'), 
+('marytech','marytech@gmail.com','IT','Ghana','active','2025-01-15'), 
+('davidblue','davidblue@gmail.com','Finance','Kenya','inactive','2025-01-18'), 
+('grace_hub','grace_hub@gmail.com','HR','Nigeria','active','2025-01-21'), 
+('michael_ops','michael_ops@gmail.com','Operations','South Africa','active','2025-01-23'), 
+('faith_dev','faith_dev@gmail.com','IT','Nigeria','active','2025-01-24'), 
+('samuelx','samuelx@gmail.com','SOC','Ghana','inactive','2025-01-25'), 
+('ruthnet','ruthnet@gmail.com','Networking','Kenya','active','2025-01-27'), 
+('danielsec','danielsec@gmail.com','Security','Nigeria','active','2025-01-28'), 
+('victorlog','victorlog@gmail.com','SOC','Cameroon','active','2025-01-29'), 
+('emilycloud','emilycloud@gmail.com','Cloud','Nigeria','active','2025-02-01'), 
+('alexroot','alexroot@gmail.com','Security','Ghana','inactive','2025-02-02'), 
+('sandra_it','sandra_it@gmail.com','IT','Nigeria','active','2025-02-03'), 
+('brightsec','brightsec@gmail.com','SOC','Kenya','active','2025-02-04'), 
+('kelvinops','kelvinops@gmail.com','Operations','Nigeria','active','2025-02-05'), 
+('queenbyte','queenbyte@gmail.com','Cloud','South Africa','inactive','2025-02-06'), 
+('henryadmin','henryadmin@gmail.com','Security','Nigeria','active','2025-02-07'), 
+('favourtech','favourtech@gmail.com','Networking','Ghana','active','2025-02-08'), 
+('isaacnode','isaacnode@gmail.com','IT','Nigeria','active','2025-02-09'), 
+('peacehub','peacehub@gmail.com','SOC','Kenya','active','2025-02-10'); 
+
+
+
+INSERT INTO login_logs (user_id, ip_address, login_status, device_type, login_time, country) 
+VALUES 
+(1,'192.168.1.10','SUCCESS','Windows','2025-05-01 08:10:11','Nigeria'), 
+(2,'192.168.1.11','FAILED','Linux','2025-05-01 08:20:10','Ghana'), 
+(3,'10.0.0.2','SUCCESS','Android','2025-05-01 08:30:10','Kenya'), 
+(4,'172.16.0.4','FAILED','Windows','2025-05-01 08:35:20','Nigeria'), 
+(5,'172.16.0.5','SUCCESS','MacOS','2025-05-01 08:40:40','South Africa'), 
+(6,'192.168.0.6','FAILED','Android','2025-05-01 09:00:00','Nigeria'), 
+(7,'10.10.10.7','FAILED','Linux','2025-05-01 09:10:12','Ghana'), 
+(8,'192.168.1.88','SUCCESS','Windows','2025-05-01 09:15:15','Kenya'), 
+(9,'192.168.1.99','SUCCESS','Windows','2025-05-01 09:20:30','Nigeria'), 
+(10,'172.20.0.10','FAILED','Android','2025-05-01 09:30:40','Cameroon'), 
+(11,'10.1.1.1','SUCCESS','Linux','2025-05-01 09:40:50','Nigeria'), 
+(12,'10.1.1.2','FAILED','Windows','2025-05-01 10:00:00','Ghana'), 
+(13,'10.1.1.3','SUCCESS','MacOS','2025-05-01 10:10:00','Nigeria'), 
+(14,'10.1.1.4','FAILED','Android','2025-05-01 10:20:00','Kenya'), 
+(15,'10.1.1.5','SUCCESS','Linux','2025-05-01 10:30:00','Nigeria'), 
+(16,'10.1.1.6','FAILED','Windows','2025-05-01 10:40:00','South Africa'), 
+(17,'10.1.1.7','SUCCESS','Android','2025-05-01 10:50:00','Nigeria'), 
+(18,'10.1.1.8','FAILED','Linux','2025-05-01 11:00:00','Ghana'), 
+(19,'10.1.1.9','SUCCESS','Windows','2025-05-01 11:10:00','Nigeria'), 
+(20,'10.1.1.10','FAILED','MacOS','2025-05-01 11:20:00','Kenya'); 
+
+
+INSERT INTO security_alerts (user_id, alert_type, severity, alert_time, resolved_status) 
+VALUES 
+(1,'Multiple Failed Logins','HIGH','2025-05-01 11:30:00','pending'), 
+(2,'Suspicious IP Login','MEDIUM','2025-05-01 11:40:00','resolved'), 
+(3,'Password Brute Force','CRITICAL','2025-05-01 11:50:00','pending'), 
+(4,'Unauthorized Access Attempt','HIGH','2025-05-01 12:00:00','resolved'), 
+(5,'VPN Abuse Detected','LOW','2025-05-01 12:10:00','pending'), 
+(6,'SQL Injection Attempt','CRITICAL','2025-05-01 12:20:00','pending'), 
+(7,'Malware Activity','HIGH','2025-05-01 12:30:00','resolved'), 
+(8,'Privilege Escalation','HIGH','2025-05-01 12:40:00','pending'), 
+(9,'Account Lockout','MEDIUM','2025-05-01 12:50:00','resolved'), 
+(10,'Firewall Breach Attempt','CRITICAL','2025-05-01 13:00:00','pending');
